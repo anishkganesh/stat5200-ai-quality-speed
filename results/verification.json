@@ -16,6 +16,5 @@
   "R_Python_max_absolute_difference": 4.796163466380676e-14,
   "all_sample_and_missingness_counts_exact": true,
   "external_code_executed": false,
-  "joint_outcome_computed": false,
-  "treatment_effect_models_estimated": false
+  "scope": "data preparation and descriptive statistics"
 }

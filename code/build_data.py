@@ -204,8 +204,7 @@ summary = {
     'main_reported_zero_post_time': int(main.time2.eq(0).sum()),
     'excluded_low_reliability_graders': len(excluded_graders),
     'grade_cleaning_flow': grade_flow,
-    'joint_outcome_computed': False,
-    'treatment_effect_models_estimated': False,
+    'scope': 'data preparation and descriptive statistics',
 }
 assert summary['main_complete_post_time_grade'] == 352
 assert summary['main_complete_all_four'] == 341
@@ -225,4 +224,4 @@ for sample_name, sample in [('all_clean', participants), ('main_linear_convex', 
                          'median': values.median(), 'p75': values.quantile(.75), 'max': values.max()})
 pd.DataFrame(rows).to_csv(TABLES / 'descriptive_statistics_python.csv', index=False)
 print('Prepared 453 participants; main sample 359; complete post-task time and grade 352.')
-print('Descriptive preparation complete; no project outcome or treatment effect estimated.')
+print('Data preparation complete; run code/replicate_time.R for the time replication.')

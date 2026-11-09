@@ -4,50 +4,57 @@ This project asks whether access to ChatGPT helps professionals meet both a writ
 
 ## Progress
 
-HW4 covers the proposal and data preparation. The data have been downloaded, the participant dataset prepared, and descriptive statistics calculated in R. The replication and original analysis are planned next.
+The proposal, data preparation, R descriptive statistics, and completion-time replication are complete. The replicated Figure 1A effect, interval, and Supplementary Table S.1 time-regression estimate, standard error, and sample size match at the precision reported in the paper. The original quality-and-speed analysis is the next stage.
+
+[Replication findings and matching details](results/replication_summary.md) · [Published-result comparison](results/tables/replication_comparison.csv) · [Independent verification](results/replication_verification.json)
+
+![Replication of Figure 1A](results/figures/figure1a_replication.png)
 
 ## Paper and data
 
 Noy, Shakked, and Whitney Zhang. 2023. "Experimental evidence on the productivity effects of generative artificial intelligence." *Science* 381(6654):187–192. [Paper](https://doi.org/10.1126/science.adh2586) · [Public data and code](https://osf.io/xd7qw/).
 
-The prepared dataset has one row per participant: 453 participants overall and 359 in the paper's main linear/convex incentive sample. Of those 359, 352 have both second-task time and quality recorded. Variable definitions, cleaning steps, and missingness are documented in the [codebook](data/codebook.md). The [source manifest](sources/manifest.json) records the download locations and checksums.
+The dataset has one row per participant. Variable definitions, sample restrictions, and missingness are documented in the [codebook](data/codebook.md). The [source manifest](sources/manifest.json) records original download locations and checksums.
 
-## Planned analyses
+## Replication
 
-**Replication:** reproduce the completion-time result in Figure 1A. Compare changes in task time between the randomized groups using the authors' occupation-by-task-order and incentive controls, robust standard errors, and their standardization. The paired-time sample has 346 participants. Compare the estimate and standard error with the published result.
+The R analysis reproduces the completion-time result in Figure 1A and its unstandardized counterpart in Supplementary Table S.1, column 1. It compares changes in task time between randomized groups, with occupation-by-task-order and incentive controls and HC1 robust standard errors. The source's standardization and rounding rules are preserved.
 
-**Original project:** define success as an average evaluator score of at least 5 out of 7 on the second task, completed within 20 minutes. Compare success rates by randomized assignment using a linear probability model with robust standard errors. These benchmarks were chosen after inspecting the descriptive statistics; they are project choices, not an official passing standard.
+The figure follows the authors' convention of using total group size when calculating mean error bars, even where time is missing. The [plotted-values table](results/tables/replication_means.csv) also records observed counts and intervals using those counts. The independent Python check reconstructs the time-analysis data from raw inputs and compares the R estimates and plotted values. Matching published precision does not imply identical software output or image pixels.
 
-Check how the conclusions depend on the chosen targets and the seven missing joint outcomes.
+## Original project
 
-The study concerns professional writing tasks in 2023. Its results may not carry over directly to other AI tools or workplace settings.
+The proposed outcome is a second-task average evaluator score of at least 5 out of 7, completed within 20 minutes. These are project benchmarks, not the study's official standards. The planned analysis compares success rates by randomized assignment using a linear probability model with robust standard errors, checking sensitivity to the targets and missing outcomes. This joint outcome has not yet been estimated.
+
+The study concerns professional writing tasks in 2023; applying its results to other AI tools or workplace settings requires further evidence.
 
 ## Files
 
-- `code/`: data download, preparation, and R descriptive statistics.
+- `code/`: source retrieval, data preparation, R descriptives and replication, and independent verification.
 - `data/raw/`: original downloads, stored locally and excluded from Git.
-- `data/derived/participants.csv`: prepared variables used for analysis.
+- `data/derived/participants.csv`: prepared analysis variables.
 - `data/codebook.md`: variable and sample definitions.
-- `results/`: generated statistics and calculation checks.
+- `results/`: generated tables, figure, findings, verification, and software versions.
 - `sources/`: download manifest and locally stored original code.
-- `proposal.tex`: the one-page project proposal.
+- `proposal.tex`: the original one-page HW4 proposal.
 
 ## Reproduce
 
-From the repository root, using Python 3.12 and R:
+From the repository root, using Python 3.12 and R with Cairo graphics support:
 
 ```sh
 python -m pip install -r requirements.txt
 python code/fetch_sources.py
 python code/build_data.py
 Rscript code/descriptives.R
+Rscript code/replicate_time.R
+python code/verify_replication.py
 ```
 
-Data preparation follows the authors' July 21, 2023 cleaning revision. The downloader verifies input checksums. The prepared file omits participant identifiers and written responses. The R script exports summary statistics and the numbers used in the proposal to `results/tables/`.
+Data preparation follows the authors' July 21, 2023 cleaning revision. The downloader verifies input checksums. The prepared file omits participant identifiers and written responses. The R scripts generate the statistics, figure, and replication summary directly from the data. No extra R packages are required. The recorded run used R 4.6.0 through WebR; native R uses the same scripts.
 
-To compile the proposal after running the scripts:
+To compile the original proposal after running the descriptive script:
 
 ```sh
 pdflatex proposal.tex
 ```
-

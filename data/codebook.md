@@ -37,7 +37,7 @@ Grade preparation follows the July 21, 2023 source revision: exclude retry submi
 
 For the new post-task joint outcome, the observed sample is 186 control and 166 treatment. One control and six treatment participants lack a required post-task outcome. Availability counts are separate from sample exclusions; no additional participants are dropped from the 453-row stored dataset.
 
-The published grade regression uses participant-evaluator observations and additional fixed effects. Participant mean grades support the descriptive summaries and proposed course extension. The planned replication instead targets the paper's completion-time result.
+The published grade regression uses participant-evaluator observations and additional fixed effects. Participant mean grades support the descriptive summaries and proposed course extension. The completed replication targets the paper's completion-time result; see results/replication_summary.md.
 
 
 # Source provenance

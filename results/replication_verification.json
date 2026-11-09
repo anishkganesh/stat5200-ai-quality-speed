@@ -1,0 +1,225 @@
+{
+  "independence": "Independent raw-source reconstruction and NumPy fit are completed before optional R-output comparison.",
+  "model": "time2-time1 ~ treatment + C(occupation)*C(a_first) + C(incentive_arm)",
+  "time_definition": "Sum of self-reported brainstorming, rough-draft, editing, other minutes; any missing component makes total missing.",
+  "sample_flow": [
+    {
+      "step": "Raw survey",
+      "rows": 786,
+      "unique_participants": 732
+    },
+    {
+      "step": "Drop unfinished",
+      "rows": 539,
+      "unique_participants": 521
+    },
+    {
+      "step": "Drop explicit nonconsent",
+      "rows": 523,
+      "unique_participants": 505
+    },
+    {
+      "step": "First response per participant",
+      "rows": 505,
+      "unique_participants": 505
+    },
+    {
+      "step": "Drop authors manual exclusions",
+      "rows": 499,
+      "unique_participants": 499
+    },
+    {
+      "step": "Drop authors first-task quality failures",
+      "rows": 457,
+      "unique_participants": 457
+    },
+    {
+      "step": "Drop previous graders",
+      "rows": 453,
+      "unique_participants": 453
+    }
+  ],
+  "full_n": 453,
+  "main_n": 359,
+  "regression_n": 346,
+  "rank": 14,
+  "residual_df": 332,
+  "main_pre_observed": 347,
+  "main_post_observed": 356,
+  "main_treatment_counts": {
+    "0": 187,
+    "1": 172
+  },
+  "paired_treatment_counts": {
+    "0": 180,
+    "1": 166
+  },
+  "pre_time_sd_all_observed_main": 14.526601497091056,
+  "pre_time_sd_regression_sample_for_comparison_only": 14.50505663288716,
+  "coefficient_minutes": -10.842372817422385,
+  "HC1_SE_minutes": 1.3820594040421237,
+  "t_statistic": -7.84508450628937,
+  "p_value": 5.98381508624199e-14,
+  "ci95_normal_quantile_minutes": [
+    -13.551159473839839,
+    -8.133586161004931
+  ],
+  "ci95_literal_1_96_minutes": [
+    -13.551209249344947,
+    -8.133536385499823
+  ],
+  "t_critical_df_resid": 1.9671350567192416,
+  "ci95_t_minutes": [
+    -13.56107032158215,
+    -8.12367531326262
+  ],
+  "standardized_coefficient": -0.7463805501647144,
+  "standardized_HC1_SE": 0.09513989933012758,
+  "ci95_normal_standardized": [
+    -0.9328547528517644,
+    -0.5599063474776643
+  ],
+  "ci95_t_standardized": [
+    -0.9335335814297478,
+    -0.5592275188996809
+  ],
+  "authors_display": {
+    "coefficient": -0.75,
+    "SE": 0.1,
+    "ci95_sorted": [
+      -0.95,
+      -0.55
+    ],
+    "ci95_source_order_for_negative": [
+      -0.55,
+      -0.95
+    ]
+  },
+  "raw_main_group_means": [
+    {
+      "treatment": 0,
+      "outcome": "time1",
+      "assigned_n": 187,
+      "observed_n": 180,
+      "mean": 28.969444444444445,
+      "sd": 13.135537949834154,
+      "figure_whisker_se": 0.9605656678789141,
+      "figure_whisker_ci95": [
+        27.086735735401774,
+        30.852153153487116
+      ],
+      "observed_n_mean_se": 0.9790651925619129,
+      "paired_n": 180,
+      "paired_sample_mean": 28.969444444444445
+    },
+    {
+      "treatment": 0,
+      "outcome": "time2",
+      "assigned_n": 187,
+      "observed_n": 187,
+      "mean": 27.0427807486631,
+      "sd": 11.81036490154239,
+      "figure_whisker_se": 0.8636594171376885,
+      "figure_whisker_ci95": [
+        25.350008291073234,
+        28.73555320625297
+      ],
+      "observed_n_mean_se": 0.8636594171376885,
+      "paired_n": 180,
+      "paired_sample_mean": 26.883333333333333
+    },
+    {
+      "treatment": 1,
+      "outcome": "time1",
+      "assigned_n": 172,
+      "observed_n": 167,
+      "mean": 29.802395209580837,
+      "sd": 15.919314449487567,
+      "figure_whisker_se": 1.2138363471110147,
+      "figure_whisker_ci95": [
+        27.42327596924325,
+        32.181514449918424
+      ],
+      "observed_n_mean_se": 1.2318735367029863,
+      "paired_n": 166,
+      "paired_sample_mean": 29.680722891566266
+    },
+    {
+      "treatment": 1,
+      "outcome": "time2",
+      "assigned_n": 172,
+      "observed_n": 169,
+      "mean": 16.928994082840237,
+      "sd": 12.654085527201351,
+      "figure_whisker_se": 0.9648649758823551,
+      "figure_whisker_ci95": [
+        15.037858730110822,
+        18.820129435569655
+      ],
+      "observed_n_mean_se": 0.9733911944001039,
+      "paired_n": 166,
+      "paired_sample_mean": 16.83132530120482
+    }
+  ],
+  "naive_unadjusted_change_difference": -10.763286479250336,
+  "checks": {
+    "raw_prepared_six_fields_match_exactly": true,
+    "FWL_coefficient_error": 1.5987211554602254e-14,
+    "FWL_HC1_SE_error": 6.661338147750939e-16,
+    "OLS_normal_equations_max_error": 7.123190925995004e-12,
+    "all_input_hashes_match_manifest": true,
+    "Stata_float_component_max_error": 2.980232227667301e-09,
+    "Stata_float_total_max_error": 1.1920928910669204e-08,
+    "Stata_float_change_max_error": 0.0,
+    "Stata_float_main_time_max_error": 0.0,
+    "Stata_float_main_pre_sd_error": 0.0,
+    "Stata_float_coefficient_error": 0.0,
+    "Stata_float_HC1_SE_error": 0.0
+  },
+  "R_comparison": {
+    "performed": true,
+    "estimate_fields_checked": 19,
+    "estimate_max_absolute_error": 3.4994229736184934e-13,
+    "estimate_field_absolute_errors": {
+      "n": 0.0,
+      "controls_rank": 0.0,
+      "residual_df": 0.0,
+      "coefficient_minutes": 8.526512829121202e-14,
+      "robust_se_minutes": 3.774758283725532e-15,
+      "t_statistic": 5.062616992290714e-14,
+      "p_value": 2.0194839173657902e-26,
+      "ci95_t_lower_minutes": 3.4994229736184934e-13,
+      "ci95_t_upper_minutes": 1.794120407794253e-13,
+      "ci95_normal_lower_minutes": 3.907985046680551e-14,
+      "ci95_normal_upper_minutes": 7.105427357601002e-14,
+      "baseline_sd_n": 0.0,
+      "baseline_sd_minutes": 4.440892098500626e-14,
+      "coefficient_sd": 5.440092820663267e-15,
+      "robust_se_sd": 2.7755575615628914e-17,
+      "figure_coefficient_sd": 0.0,
+      "figure_se_sd": 0.0,
+      "figure_ci95_lower_sd": 0.0,
+      "figure_ci95_upper_sd": 0.0
+    },
+    "pvalue_relative_error": 3.37491030097002e-13,
+    "means_fields_checked": 40,
+    "means_max_absolute_error": 4.973799150320701e-14,
+    "interpretation_fields_checked": 7,
+    "interpretation_max_absolute_error": 3.197442310920451e-13,
+    "published_benchmarks_matched": 6
+  },
+  "input_sha256": {
+    "data/raw/fullsurvey.csv": "06f430ba9a9194039530721d68ad37f95552977a1ae1868c9228d1ce6334db0f",
+    "data/raw/grading_long_complete.csv": "92771e43f2116df81a8681d281a94e94dec8ca4a2d0a04ff0a1ecfe3bcdc2779",
+    "data/raw/grading_retry.xlsx": "09009bc52b50d76e4585a8072a63115c819dbd21ab5da553c7f5bd01b2898e27",
+    "data/raw/grading.xlsx": "76e66cb815a3e9b7e333ff50f8f49fd661857bc4614fae62fb987d06590edd1e",
+    "sources/code/2 - clean.do": "961fcf236bcb085be2489601c7517750cbb27a05864f09942f143212697582b7",
+    "sources/code/4 - main text figures.do": "78d5a18ec46f77e4257b2bbebc9b9e086017b6dcd4af218686d0aa834c4bc8b5",
+    "sources/code/3 - grade cleaning_jul21.do": "b97aba0ac7d6d9758e49537097913036efb20274c1aac0a1de866b6790c13523"
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1"
+  }
+}

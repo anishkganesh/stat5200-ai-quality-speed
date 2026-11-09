@@ -55,6 +55,5 @@
       "removed_rows": 448
     }
   ],
-  "joint_outcome_computed": false,
-  "treatment_effect_models_estimated": false
+  "scope": "data preparation and descriptive statistics"
 }
