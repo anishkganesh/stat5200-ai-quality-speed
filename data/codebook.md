@@ -13,7 +13,7 @@
 | `overall1` | Mean retained-evaluator overall score for the first task | 1-7; mapped from task A/B using `a_first` |
 | `overall2` | Mean retained-evaluator overall score for the second task | 1-7; mapped from task A/B using `a_first` |
 
-Blank CSV entries mean missing. A reported zero is retained as zero. In particular, one main-sample participant reports zero post-task minutes; its exclusion is a planned sensitivity check, not an automatic data change. A time total is missing if any of its four components is missing, matching Stata's arithmetic behavior.
+Blank CSV entries mean missing. A reported zero is retained as zero. In particular, one main-sample participant reports zero post-task minutes; its exclusion is reported as a sensitivity check, not an automatic data change. A time total is missing if any of its four components is missing, matching Stata's arithmetic behavior.
 
 ## Restrictions and grading
 
@@ -35,7 +35,11 @@ Grade preparation follows the July 21, 2023 source revision: exclude retry submi
 | Post-task time and grade | 352 |
 | All four pre/post time and grade fields | 341 |
 
-For the new post-task joint outcome, the observed sample is 186 control and 166 treatment. One control and six treatment participants lack a required post-task outcome. Availability counts are separate from sample exclusions; no additional participants are dropped from the 453-row stored dataset.
+For the post-task joint outcome, the primary complete-outcome sample is 186 control and 166 treatment. One control and six treatment participants lack a required post-task outcome. Availability counts are separate from sample exclusions; no additional participants are dropped from the 453-row stored dataset.
+
+The original analysis defines joint success as `overall2 >= 5` and `time2 <= 20`. These researcher-chosen targets come from the HW4 proposal; they are not the original paper's validated acceptance standards. `code/analyze_quality_speed.R` uses only participants with both post outcomes observed for the primary model and the exploratory 4.5/5/5.5 by 15/20/25-minute sensitivity grid. It does not require both baseline outcomes, and it does not code missing outcomes as failures.
+
+Missingness bounds use the full retained main-sample group denominators (187 control, 172 treatment). The conservative version treats all seven incomplete cases as unknown. A second version uses any observed component that already rules out success: one treatment participant has grade below 5 but missing time, leaving five unknown treatment outcomes. Bounds describe possible retained-sample rate differences; they are not confidence intervals and do not address earlier attrition or cleaning exclusions.
 
 The published grade regression uses participant-evaluator observations and additional fixed effects. Participant mean grades support the descriptive summaries and proposed course extension. The completed replication targets the paper's completion-time result; see results/replication_summary.md.
 

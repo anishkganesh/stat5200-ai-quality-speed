@@ -1,0 +1,3 @@
+"approach","n","n_control","n_treatment","missing_control","missing_treatment","lower_difference","upper_difference"
+"All incomplete outcomes unrestricted",359,187,172,1,6,0.314668573560502,0.354899888073623
+"Use observed failing components",359,187,172,1,5,0.314668573560502,0.349085934585251

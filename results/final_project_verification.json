@@ -1,0 +1,2242 @@
+{
+  "verification_status": "pass",
+  "methods": {
+    "model": "unadjusted binary LPM: joint_success ~ 1 + assigned_treatment",
+    "variance": "HC1 n/(n-2), checked against binary two-group closed form",
+    "inference": "two-sided Student t, residual df n-2; 95% confidence interval",
+    "outcome": "post-task participant-mean retained-evaluator grade >= threshold AND self-reported minutes <= threshold",
+    "missingness": "primary requires both outcomes; bounds retain all 359 assigned main-sample participants",
+    "independence": "raw rebuild and all estimates calculated before any optional R-result comparison"
+  },
+  "raw_reconstruction": {
+    "source_sha256": {
+      "data/raw/fullsurvey.csv": "06f430ba9a9194039530721d68ad37f95552977a1ae1868c9228d1ce6334db0f",
+      "data/raw/grading_long_complete.csv": "92771e43f2116df81a8681d281a94e94dec8ca4a2d0a04ff0a1ecfe3bcdc2779",
+      "data/raw/grading_retry.xlsx": "09009bc52b50d76e4585a8072a63115c819dbd21ab5da553c7f5bd01b2898e27",
+      "data/raw/grading.xlsx": "76e66cb815a3e9b7e333ff50f8f49fd661857bc4614fae62fb987d06590edd1e",
+      "sources/code/2 - clean.do": "961fcf236bcb085be2489601c7517750cbb27a05864f09942f143212697582b7",
+      "sources/code/4 - main text figures.do": "78d5a18ec46f77e4257b2bbebc9b9e086017b6dcd4af218686d0aa834c4bc8b5",
+      "sources/code/3 - grade cleaning_jul21.do": "b97aba0ac7d6d9758e49537097913036efb20274c1aac0a1de866b6790c13523"
+    },
+    "sample_flow": {
+      "raw_rows": 786,
+      "finished": 539,
+      "consent": 523,
+      "unique_earliest_response": 505,
+      "manual_flags": 499,
+      "submission_quality": 457,
+      "graded_before_writing": 453
+    },
+    "grade_flow": {
+      "raw_grade_rows": 4092,
+      "author_test_removed": 4092,
+      "retries_removed": 3895,
+      "previous_participants_removed": 3646,
+      "missing_grades_removed": 3219,
+      "low_reliability_removed": 2771
+    },
+    "rejected_graders": 23,
+    "reliability_slope_min_distance_from_cutoff": 0.0014989293361885314,
+    "prepared_numeric_max_absolute_errors": {
+      "treatment": 0.0,
+      "a_first": 0.0,
+      "time1": 0.0,
+      "time2": 0.0,
+      "overall1": 4.440892098500626e-16,
+      "overall2": 4.440892098500626e-16
+    },
+    "prepared_categorical_and_missingness_match": true,
+    "project_input_sha256": {
+      "data\\derived\\participants.csv": "780aa9e3c1b9813ee669cf7d04880401e83932316da3279675261da39c34200b",
+      "proposal.tex": "157679b971d7b21ba0f35b4c58bdce22ebfcf2525f0ce53135201333c2c2e737",
+      "data\\codebook.md": "9ee46d80a977525af69d7e5e4f6cf8d2407de8009f2eab5f184b2a32c9e76035"
+    }
+  },
+  "availability": [
+    {
+      "group": "control",
+      "assigned": 187,
+      "complete": 186,
+      "grade_missing": 1,
+      "time_missing": 0,
+      "both_missing": 0,
+      "zero_time": 0
+    },
+    {
+      "group": "treatment",
+      "assigned": 172,
+      "complete": 166,
+      "grade_missing": 5,
+      "time_missing": 3,
+      "both_missing": 2,
+      "zero_time": 1
+    }
+  ],
+  "group_summary": [
+    {
+      "treatment": 0,
+      "assigned_n": 187,
+      "time_observed_n": 187,
+      "grade_observed_n": 186,
+      "complete_n": 186,
+      "missing_either_n": 1,
+      "quality_success_n": 41,
+      "time_success_n": 61,
+      "joint_success_n": 13,
+      "quality_only_n": 28,
+      "time_only_n": 48,
+      "neither_n": 97,
+      "quality_rate": 0.22043010752688172,
+      "time_rate": 0.3279569892473118,
+      "joint_rate": 0.06989247311827956
+    },
+    {
+      "treatment": 1,
+      "assigned_n": 172,
+      "time_observed_n": 169,
+      "grade_observed_n": 167,
+      "complete_n": 166,
+      "missing_either_n": 6,
+      "quality_success_n": 82,
+      "time_success_n": 118,
+      "joint_success_n": 67,
+      "quality_only_n": 15,
+      "time_only_n": 51,
+      "neither_n": 33,
+      "quality_rate": 0.4939759036144578,
+      "time_rate": 0.7108433734939759,
+      "joint_rate": 0.4036144578313253
+    }
+  ],
+  "primary": {
+    "n": 352,
+    "df": 350,
+    "estimate": 0.333721984713046,
+    "se_hc1": 0.042542275234933515,
+    "t_statistic": 7.8444790004792875,
+    "p_two_sided": 5.321626351634781e-14,
+    "critical_t": 1.9667650028636343,
+    "ci_low": 0.25005132663878643,
+    "ci_high": 0.41739264278730553,
+    "groups": {
+      "control": {
+        "n": 186,
+        "successes": 13,
+        "rate": 0.06989247311827956
+      },
+      "treatment": {
+        "n": 166,
+        "successes": 67,
+        "rate": 0.4036144578313253
+      }
+    },
+    "hc1_closed_form_error": 1.3010426069826053e-18,
+    "grade_threshold": 5.0,
+    "time_threshold": 20.0
+  },
+  "threshold_sensitivity": [
+    {
+      "n": 352,
+      "df": 350,
+      "estimate": 0.3244591268299006,
+      "se_hc1": 0.040382867790438405,
+      "t_statistic": 8.03457368391068,
+      "p_two_sided": 1.4525054122351e-14,
+      "critical_t": 1.9667650028636343,
+      "ci_low": 0.24503551574439722,
+      "ci_high": 0.40388273791540397,
+      "groups": {
+        "control": {
+          "n": 186,
+          "successes": 8,
+          "rate": 0.043010752688172046
+        },
+        "treatment": {
+          "n": 166,
+          "successes": 61,
+          "rate": 0.3674698795180723
+        }
+      },
+      "hc1_closed_form_error": 1.951563910473908e-18,
+      "grade_threshold": 4.5,
+      "time_threshold": 15.0
+    },
+    {
+      "n": 352,
+      "df": 350,
+      "estimate": 0.3965539577665501,
+      "se_hc1": 0.044303232626381236,
+      "t_statistic": 8.950903450111092,
+      "p_two_sided": 2.104970055791538e-17,
+      "critical_t": 1.9667650028636343,
+      "ci_low": 0.30941991032325716,
+      "ci_high": 0.48368800520984306,
+      "groups": {
+        "control": {
+          "n": 186,
+          "successes": 17,
+          "rate": 0.0913978494623656
+        },
+        "treatment": {
+          "n": 166,
+          "successes": 81,
+          "rate": 0.4879518072289157
+        }
+      },
+      "hc1_closed_form_error": 4.336808689942018e-19,
+      "grade_threshold": 4.5,
+      "time_threshold": 20.0
+    },
+    {
+      "n": 352,
+      "df": 350,
+      "estimate": 0.3425961912164793,
+      "se_hc1": 0.048483913241188586,
+      "t_statistic": 7.0661827462687805,
+      "p_two_sided": 8.66320159136325e-12,
+      "critical_t": 1.9667650028636343,
+      "ci_low": 0.2472397274518328,
+      "ci_high": 0.43795265498112573,
+      "groups": {
+        "control": {
+          "n": 186,
+          "successes": 36,
+          "rate": 0.1935483870967742
+        },
+        "treatment": {
+          "n": 166,
+          "successes": 89,
+          "rate": 0.536144578313253
+        }
+      },
+      "hc1_closed_form_error": 8.673617379884035e-19,
+      "grade_threshold": 4.5,
+      "time_threshold": 25.0
+    },
+    {
+      "n": 352,
+      "df": 350,
+      "estimate": 0.27432309884700107,
+      "se_hc1": 0.03763833255257215,
+      "t_statistic": 7.288396702054597,
+      "p_two_sided": 2.10213136697459e-12,
+      "critical_t": 1.9667650028636343,
+      "ci_low": 0.20029734361645907,
+      "ci_high": 0.34834885407754307,
+      "groups": {
+        "control": {
+          "n": 186,
+          "successes": 5,
+          "rate": 0.026881720430107527
+        },
+        "treatment": {
+          "n": 166,
+          "successes": 50,
+          "rate": 0.30120481927710846
+        }
+      },
+      "hc1_closed_form_error": 1.0842021724855044e-18,
+      "grade_threshold": 5.0,
+      "time_threshold": 15.0
+    },
+    {
+      "n": 352,
+      "df": 350,
+      "estimate": 0.333721984713046,
+      "se_hc1": 0.042542275234933515,
+      "t_statistic": 7.8444790004792875,
+      "p_two_sided": 5.321626351634781e-14,
+      "critical_t": 1.9667650028636343,
+      "ci_low": 0.25005132663878643,
+      "ci_high": 0.41739264278730553,
+      "groups": {
+        "control": {
+          "n": 186,
+          "successes": 13,
+          "rate": 0.06989247311827956
+        },
+        "treatment": {
+          "n": 166,
+          "successes": 67,
+          "rate": 0.4036144578313253
+        }
+      },
+      "hc1_closed_form_error": 1.3010426069826053e-18,
+      "grade_threshold": 5.0,
+      "time_threshold": 20.0
+    },
+    {
+      "n": 352,
+      "df": 350,
+      "estimate": 0.31072677808006205,
+      "se_hc1": 0.04582909216744938,
+      "t_statistic": 6.780120735203198,
+      "p_two_sided": 5.1198241396879986e-11,
+      "critical_t": 1.9667650028636343,
+      "ci_low": 0.2205917234921107,
+      "ci_high": 0.4008618326680134,
+      "groups": {
+        "control": {
+          "n": 186,
+          "successes": 24,
+          "rate": 0.12903225806451613
+        },
+        "treatment": {
+          "n": 166,
+          "successes": 73,
+          "rate": 0.4397590361445783
+        }
+      },
+      "hc1_closed_form_error": 2.168404344971009e-18,
+      "grade_threshold": 5.0,
+      "time_threshold": 25.0
+    },
+    {
+      "n": 352,
+      "df": 350,
+      "estimate": 0.1398497214665114,
+      "se_hc1": 0.028853582119362408,
+      "t_statistic": 4.846875541760349,
+      "p_two_sided": 1.8886518192831454e-06,
+      "critical_t": 1.9667650028636343,
+      "ci_low": 0.08310150594689748,
+      "ci_high": 0.19659793698612532,
+      "groups": {
+        "control": {
+          "n": 186,
+          "successes": 2,
+          "rate": 0.010752688172043012
+        },
+        "treatment": {
+          "n": 166,
+          "successes": 25,
+          "rate": 0.15060240963855423
+        }
+      },
+      "hc1_closed_form_error": 6.505213034913027e-19,
+      "grade_threshold": 5.5,
+      "time_threshold": 15.0
+    },
+    {
+      "n": 352,
+      "df": 350,
+      "estimate": 0.1779375566783263,
+      "se_hc1": 0.03358846547977356,
+      "t_statistic": 5.297579217647721,
+      "p_two_sided": 2.0796259113953938e-07,
+      "critical_t": 1.9667650028636343,
+      "ci_low": 0.11187693827281438,
+      "ci_high": 0.24399817508383825,
+      "groups": {
+        "control": {
+          "n": 186,
+          "successes": 5,
+          "rate": 0.026881720430107527
+        },
+        "treatment": {
+          "n": 166,
+          "successes": 34,
+          "rate": 0.20481927710843373
+        }
+      },
+      "hc1_closed_form_error": 2.168404344971009e-19,
+      "grade_threshold": 5.5,
+      "time_threshold": 20.0
+    },
+    {
+      "n": 352,
+      "df": 350,
+      "estimate": 0.1643995336183446,
+      "se_hc1": 0.037359686642774746,
+      "t_statistic": 4.4004526908990815,
+      "p_two_sided": 1.4361452837551154e-05,
+      "critical_t": 1.9667650028636343,
+      "ci_low": 0.09092180941138325,
+      "ci_high": 0.23787725782530597,
+      "groups": {
+        "control": {
+          "n": 186,
+          "successes": 12,
+          "rate": 0.06451612903225806
+        },
+        "treatment": {
+          "n": 166,
+          "successes": 38,
+          "rate": 0.2289156626506024
+        }
+      },
+      "hc1_closed_form_error": 1.3010426069826053e-18,
+      "grade_threshold": 5.5,
+      "time_threshold": 25.0
+    }
+  ],
+  "missingness_bounds": [
+    {
+      "method": "all_incomplete_unrestricted",
+      "grade_threshold": 5,
+      "time_threshold": 20,
+      "groups": {
+        "control": {
+          "assigned_n": 187,
+          "observed_successes": 13,
+          "incomplete_n": 1,
+          "incomplete_logically_known_failures": 0,
+          "unknown_joint_outcomes": 1,
+          "rate_lower": 0.06951871657754011,
+          "rate_upper": 0.0748663101604278
+        },
+        "treatment": {
+          "assigned_n": 172,
+          "observed_successes": 67,
+          "incomplete_n": 6,
+          "incomplete_logically_known_failures": 1,
+          "unknown_joint_outcomes": 6,
+          "rate_lower": 0.38953488372093026,
+          "rate_upper": 0.42441860465116277
+        }
+      },
+      "effect_lower": 0.3146685735605025,
+      "effect_upper": 0.35489988807362266,
+      "interpretation": "Sample worst-case missing-outcome bounds, not confidence intervals"
+    },
+    {
+      "method": "logical_information",
+      "grade_threshold": 5,
+      "time_threshold": 20,
+      "groups": {
+        "control": {
+          "assigned_n": 187,
+          "observed_successes": 13,
+          "incomplete_n": 1,
+          "incomplete_logically_known_failures": 0,
+          "unknown_joint_outcomes": 1,
+          "rate_lower": 0.06951871657754011,
+          "rate_upper": 0.0748663101604278
+        },
+        "treatment": {
+          "assigned_n": 172,
+          "observed_successes": 67,
+          "incomplete_n": 6,
+          "incomplete_logically_known_failures": 1,
+          "unknown_joint_outcomes": 5,
+          "rate_lower": 0.38953488372093026,
+          "rate_upper": 0.4186046511627907
+        }
+      },
+      "effect_lower": 0.3146685735605025,
+      "effect_upper": 0.3490859345852506,
+      "interpretation": "Sample worst-case missing-outcome bounds, not confidence intervals"
+    }
+  ],
+  "zero_time_exclusion": {
+    "n": 351,
+    "df": 349,
+    "estimate": 0.33616813294232617,
+    "se_hc1": 0.042679632267510405,
+    "t_statistic": 7.876547080707441,
+    "p_two_sided": 4.309079624502427e-14,
+    "critical_t": 1.9667845565748157,
+    "ci_low": 0.25222649131829455,
+    "ci_high": 0.4201097745663578,
+    "groups": {
+      "control": {
+        "n": 186,
+        "successes": 13,
+        "rate": 0.06989247311827956
+      },
+      "treatment": {
+        "n": 165,
+        "successes": 67,
+        "rate": 0.40606060606060607
+      }
+    },
+    "hc1_closed_form_error": 1.3010426069826053e-18
+  },
+  "identification_caveats": [
+    "Random assignment defines assignment effects; actual ChatGPT use is not the treatment regressor.",
+    "The retained author sample is already conditional on consent, completion, and quality exclusions.",
+    "The additional seven missing joint outcomes differ by assignment (one control, six treatment); complete-case selection may weaken a causal interpretation.",
+    "Worst-case bounds address these seven outcomes only, not prior author exclusions or sampling uncertainty.",
+    "Quality and time thresholds are course-project benchmarks, not validated professional acceptance standards.",
+    "Nine threshold combinations are sensitivity analyses; their unadjusted intervals are not simultaneous inference.",
+    "Self-reported time and participant-mean evaluator scores concern these experimental writing tasks, not other AI applications."
+  ],
+  "r_comparison": {
+    "status": "pass",
+    "numeric_comparisons": 252,
+    "checks": [
+      {
+        "check": "Primary complete outcomes:grade_cutoff",
+        "expected": 5.0,
+        "actual": 5.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:time_cutoff",
+        "expected": 20.0,
+        "actual": 20.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:n",
+        "expected": 352.0,
+        "actual": 352.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:n_control",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:n_treatment",
+        "expected": 166.0,
+        "actual": 166.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:successes_control",
+        "expected": 13.0,
+        "actual": 13.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:successes_treatment",
+        "expected": 67.0,
+        "actual": 67.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:rate_control",
+        "expected": 0.06989247311827956,
+        "actual": 0.0698924731182796,
+        "absolute_error": 4.163336342344337e-17,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:rate_treatment",
+        "expected": 0.4036144578313253,
+        "actual": 0.403614457831325,
+        "absolute_error": 3.3306690738754696e-16,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:intercept",
+        "expected": 0.06989247311827956,
+        "actual": 0.0698924731182795,
+        "absolute_error": 6.938893903907228e-17,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:effect",
+        "expected": 0.333721984713046,
+        "actual": 0.333721984713046,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:hc1_se",
+        "expected": 0.042542275234933515,
+        "actual": 0.0425422752349334,
+        "absolute_error": 1.1796119636642288e-16,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:residual_df",
+        "expected": 350.0,
+        "actual": 350.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:ci95_lower",
+        "expected": 0.25005132663878643,
+        "actual": 0.250051326638786,
+        "absolute_error": 4.440892098500626e-16,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:ci95_upper",
+        "expected": 0.41739264278730553,
+        "actual": 0.417392642787306,
+        "absolute_error": 4.440892098500626e-16,
+        "passed": true
+      },
+      {
+        "check": "Primary complete outcomes:p_value",
+        "expected": 5.321626351634781e-14,
+        "actual": 5.3216263516342503e-14,
+        "absolute_error": 5.3074561703269674e-27,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:grade_cutoff",
+        "expected": 5.0,
+        "actual": 5.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:time_cutoff",
+        "expected": 20.0,
+        "actual": 20.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:n",
+        "expected": 351.0,
+        "actual": 351.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:n_control",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:n_treatment",
+        "expected": 165.0,
+        "actual": 165.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:successes_control",
+        "expected": 13.0,
+        "actual": 13.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:successes_treatment",
+        "expected": 67.0,
+        "actual": 67.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:rate_control",
+        "expected": 0.06989247311827956,
+        "actual": 0.0698924731182796,
+        "absolute_error": 4.163336342344337e-17,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:rate_treatment",
+        "expected": 0.40606060606060607,
+        "actual": 0.406060606060606,
+        "absolute_error": 5.551115123125783e-17,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:intercept",
+        "expected": 0.06989247311827956,
+        "actual": 0.0698924731182792,
+        "absolute_error": 3.608224830031759e-16,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:effect",
+        "expected": 0.33616813294232617,
+        "actual": 0.336168132942328,
+        "absolute_error": 1.8318679906315083e-15,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:hc1_se",
+        "expected": 0.042679632267510405,
+        "actual": 0.0426796322675103,
+        "absolute_error": 1.0408340855860843e-16,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:residual_df",
+        "expected": 349.0,
+        "actual": 349.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:ci95_lower",
+        "expected": 0.25222649131829455,
+        "actual": 0.252226491318296,
+        "absolute_error": 1.4432899320127035e-15,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:ci95_upper",
+        "expected": 0.4201097745663578,
+        "actual": 0.420109774566361,
+        "absolute_error": 3.219646771412954e-15,
+        "passed": true
+      },
+      {
+        "check": "Exclude reported zero minutes:p_value",
+        "expected": 4.309079624502427e-14,
+        "actual": 4.3090796245007e-14,
+        "absolute_error": 1.7272898380719274e-26,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:grade_cutoff",
+        "expected": 4.5,
+        "actual": 4.5,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:time_cutoff",
+        "expected": 15.0,
+        "actual": 15.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:n",
+        "expected": 352.0,
+        "actual": 352.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:n_control",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:n_treatment",
+        "expected": 166.0,
+        "actual": 166.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:successes_control",
+        "expected": 8.0,
+        "actual": 8.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:successes_treatment",
+        "expected": 61.0,
+        "actual": 61.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:rate_control",
+        "expected": 0.043010752688172046,
+        "actual": 0.043010752688172,
+        "absolute_error": 4.85722573273506e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:rate_treatment",
+        "expected": 0.3674698795180723,
+        "actual": 0.367469879518072,
+        "absolute_error": 3.3306690738754696e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:intercept",
+        "expected": 0.043010752688172046,
+        "actual": 0.0430107526881728,
+        "absolute_error": 7.563394355258879e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:effect",
+        "expected": 0.3244591268299006,
+        "actual": 0.324459126829898,
+        "absolute_error": 2.55351295663786e-15,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:hc1_se",
+        "expected": 0.040382867790438405,
+        "actual": 0.0403828677904383,
+        "absolute_error": 1.0408340855860843e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:residual_df",
+        "expected": 350.0,
+        "actual": 350.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:ci95_lower",
+        "expected": 0.24503551574439722,
+        "actual": 0.245035515744395,
+        "absolute_error": 2.220446049250313e-15,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:ci95_upper",
+        "expected": 0.40388273791540397,
+        "actual": 0.403882737915402,
+        "absolute_error": 1.942890293094024e-15,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,15.0:p_value",
+        "expected": 1.4525054122351e-14,
+        "actual": 1.45250541223539e-14,
+        "absolute_error": 2.8998526875924394e-27,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:grade_cutoff",
+        "expected": 4.5,
+        "actual": 4.5,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:time_cutoff",
+        "expected": 20.0,
+        "actual": 20.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:n",
+        "expected": 352.0,
+        "actual": 352.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:n_control",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:n_treatment",
+        "expected": 166.0,
+        "actual": 166.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:successes_control",
+        "expected": 17.0,
+        "actual": 17.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:successes_treatment",
+        "expected": 81.0,
+        "actual": 81.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:rate_control",
+        "expected": 0.0913978494623656,
+        "actual": 0.0913978494623656,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:rate_treatment",
+        "expected": 0.4879518072289157,
+        "actual": 0.487951807228916,
+        "absolute_error": 3.3306690738754696e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:intercept",
+        "expected": 0.0913978494623656,
+        "actual": 0.0913978494623663,
+        "absolute_error": 7.077671781985373e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:effect",
+        "expected": 0.3965539577665501,
+        "actual": 0.39655395776655,
+        "absolute_error": 1.1102230246251565e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:hc1_se",
+        "expected": 0.044303232626381236,
+        "actual": 0.0443032326263811,
+        "absolute_error": 1.3877787807814457e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:residual_df",
+        "expected": 350.0,
+        "actual": 350.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:ci95_lower",
+        "expected": 0.30941991032325716,
+        "actual": 0.309419910323256,
+        "absolute_error": 1.1657341758564144e-15,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:ci95_upper",
+        "expected": 0.48368800520984306,
+        "actual": 0.483688005209843,
+        "absolute_error": 5.551115123125783e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,20.0:p_value",
+        "expected": 2.104970055791538e-17,
+        "actual": 2.10497005579132e-17,
+        "absolute_error": 2.1786119530908412e-30,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:grade_cutoff",
+        "expected": 4.5,
+        "actual": 4.5,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:time_cutoff",
+        "expected": 25.0,
+        "actual": 25.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:n",
+        "expected": 352.0,
+        "actual": 352.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:n_control",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:n_treatment",
+        "expected": 166.0,
+        "actual": 166.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:successes_control",
+        "expected": 36.0,
+        "actual": 36.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:successes_treatment",
+        "expected": 89.0,
+        "actual": 89.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:rate_control",
+        "expected": 0.1935483870967742,
+        "actual": 0.193548387096774,
+        "absolute_error": 1.942890293094024e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:rate_treatment",
+        "expected": 0.536144578313253,
+        "actual": 0.536144578313253,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:intercept",
+        "expected": 0.1935483870967742,
+        "actual": 0.193548387096775,
+        "absolute_error": 8.049116928532385e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:effect",
+        "expected": 0.3425961912164793,
+        "actual": 0.342596191216479,
+        "absolute_error": 2.7755575615628914e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:hc1_se",
+        "expected": 0.048483913241188586,
+        "actual": 0.0484839132411886,
+        "absolute_error": 1.3877787807814457e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:residual_df",
+        "expected": 350.0,
+        "actual": 350.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:ci95_lower",
+        "expected": 0.2472397274518328,
+        "actual": 0.247239727451831,
+        "absolute_error": 1.8041124150158794e-15,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:ci95_upper",
+        "expected": 0.43795265498112573,
+        "actual": 0.437952654981126,
+        "absolute_error": 2.7755575615628914e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 4.5,25.0:p_value",
+        "expected": 8.66320159136325e-12,
+        "actual": 8.663201591364209e-12,
+        "absolute_error": 9.596587575322235e-25,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:grade_cutoff",
+        "expected": 5.0,
+        "actual": 5.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:time_cutoff",
+        "expected": 15.0,
+        "actual": 15.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:n",
+        "expected": 352.0,
+        "actual": 352.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:n_control",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:n_treatment",
+        "expected": 166.0,
+        "actual": 166.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:successes_control",
+        "expected": 5.0,
+        "actual": 5.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:successes_treatment",
+        "expected": 50.0,
+        "actual": 50.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:rate_control",
+        "expected": 0.026881720430107527,
+        "actual": 0.0268817204301075,
+        "absolute_error": 2.7755575615628914e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:rate_treatment",
+        "expected": 0.30120481927710846,
+        "actual": 0.301204819277108,
+        "absolute_error": 4.440892098500626e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:intercept",
+        "expected": 0.026881720430107527,
+        "actual": 0.0268817204301069,
+        "absolute_error": 6.279698983036042e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:effect",
+        "expected": 0.27432309884700107,
+        "actual": 0.274323098847002,
+        "absolute_error": 9.43689570931383e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:hc1_se",
+        "expected": 0.03763833255257215,
+        "actual": 0.0376383325525722,
+        "absolute_error": 4.85722573273506e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:residual_df",
+        "expected": 350.0,
+        "actual": 350.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:ci95_lower",
+        "expected": 0.20029734361645907,
+        "actual": 0.200297343616459,
+        "absolute_error": 5.551115123125783e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:ci95_upper",
+        "expected": 0.34834885407754307,
+        "actual": 0.348348854077544,
+        "absolute_error": 9.43689570931383e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,15.0:p_value",
+        "expected": 2.10213136697459e-12,
+        "actual": 2.10213136697459e-12,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:grade_cutoff",
+        "expected": 5.0,
+        "actual": 5.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:time_cutoff",
+        "expected": 20.0,
+        "actual": 20.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:n",
+        "expected": 352.0,
+        "actual": 352.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:n_control",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:n_treatment",
+        "expected": 166.0,
+        "actual": 166.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:successes_control",
+        "expected": 13.0,
+        "actual": 13.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:successes_treatment",
+        "expected": 67.0,
+        "actual": 67.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:rate_control",
+        "expected": 0.06989247311827956,
+        "actual": 0.0698924731182796,
+        "absolute_error": 4.163336342344337e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:rate_treatment",
+        "expected": 0.4036144578313253,
+        "actual": 0.403614457831325,
+        "absolute_error": 3.3306690738754696e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:intercept",
+        "expected": 0.06989247311827956,
+        "actual": 0.0698924731182795,
+        "absolute_error": 6.938893903907228e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:effect",
+        "expected": 0.333721984713046,
+        "actual": 0.333721984713046,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:hc1_se",
+        "expected": 0.042542275234933515,
+        "actual": 0.0425422752349334,
+        "absolute_error": 1.1796119636642288e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:residual_df",
+        "expected": 350.0,
+        "actual": 350.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:ci95_lower",
+        "expected": 0.25005132663878643,
+        "actual": 0.250051326638786,
+        "absolute_error": 4.440892098500626e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:ci95_upper",
+        "expected": 0.41739264278730553,
+        "actual": 0.417392642787306,
+        "absolute_error": 4.440892098500626e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,20.0:p_value",
+        "expected": 5.321626351634781e-14,
+        "actual": 5.3216263516342503e-14,
+        "absolute_error": 5.3074561703269674e-27,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:grade_cutoff",
+        "expected": 5.0,
+        "actual": 5.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:time_cutoff",
+        "expected": 25.0,
+        "actual": 25.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:n",
+        "expected": 352.0,
+        "actual": 352.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:n_control",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:n_treatment",
+        "expected": 166.0,
+        "actual": 166.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:successes_control",
+        "expected": 24.0,
+        "actual": 24.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:successes_treatment",
+        "expected": 73.0,
+        "actual": 73.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:rate_control",
+        "expected": 0.12903225806451613,
+        "actual": 0.129032258064516,
+        "absolute_error": 1.3877787807814457e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:rate_treatment",
+        "expected": 0.4397590361445783,
+        "actual": 0.439759036144578,
+        "absolute_error": 2.7755575615628914e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:intercept",
+        "expected": 0.12903225806451613,
+        "actual": 0.129032258064517,
+        "absolute_error": 8.881784197001252e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:effect",
+        "expected": 0.31072677808006205,
+        "actual": 0.310726778080062,
+        "absolute_error": 5.551115123125783e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:hc1_se",
+        "expected": 0.04582909216744938,
+        "actual": 0.0458290921674495,
+        "absolute_error": 1.1796119636642288e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:residual_df",
+        "expected": 350.0,
+        "actual": 350.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:ci95_lower",
+        "expected": 0.2205917234921107,
+        "actual": 0.220591723492109,
+        "absolute_error": 1.6930901125533637e-15,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:ci95_upper",
+        "expected": 0.4008618326680134,
+        "actual": 0.400861832668014,
+        "absolute_error": 6.106226635438361e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.0,25.0:p_value",
+        "expected": 5.1198241396879986e-11,
+        "actual": 5.11982413968857e-11,
+        "absolute_error": 5.7127161054443474e-24,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:grade_cutoff",
+        "expected": 5.5,
+        "actual": 5.5,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:time_cutoff",
+        "expected": 15.0,
+        "actual": 15.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:n",
+        "expected": 352.0,
+        "actual": 352.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:n_control",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:n_treatment",
+        "expected": 166.0,
+        "actual": 166.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:successes_control",
+        "expected": 2.0,
+        "actual": 2.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:successes_treatment",
+        "expected": 25.0,
+        "actual": 25.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:rate_control",
+        "expected": 0.010752688172043012,
+        "actual": 0.010752688172043,
+        "absolute_error": 1.214306433183765e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:rate_treatment",
+        "expected": 0.15060240963855423,
+        "actual": 0.150602409638554,
+        "absolute_error": 2.220446049250313e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:intercept",
+        "expected": 0.010752688172043012,
+        "actual": 0.0107526881720433,
+        "absolute_error": 2.8796409701215e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:effect",
+        "expected": 0.1398497214665114,
+        "actual": 0.13984972146651,
+        "absolute_error": 1.3877787807814457e-15,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:hc1_se",
+        "expected": 0.028853582119362408,
+        "actual": 0.0288535821193624,
+        "absolute_error": 6.938893903907228e-18,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:residual_df",
+        "expected": 350.0,
+        "actual": 350.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:ci95_lower",
+        "expected": 0.08310150594689748,
+        "actual": 0.083101505946896,
+        "absolute_error": 1.4849232954361469e-15,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:ci95_upper",
+        "expected": 0.19659793698612532,
+        "actual": 0.196597936986125,
+        "absolute_error": 3.3306690738754696e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,15.0:p_value",
+        "expected": 1.8886518192831454e-06,
+        "actual": 1.88865181928342e-06,
+        "absolute_error": 2.746504331472069e-19,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:grade_cutoff",
+        "expected": 5.5,
+        "actual": 5.5,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:time_cutoff",
+        "expected": 20.0,
+        "actual": 20.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:n",
+        "expected": 352.0,
+        "actual": 352.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:n_control",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:n_treatment",
+        "expected": 166.0,
+        "actual": 166.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:successes_control",
+        "expected": 5.0,
+        "actual": 5.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:successes_treatment",
+        "expected": 34.0,
+        "actual": 34.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:rate_control",
+        "expected": 0.026881720430107527,
+        "actual": 0.0268817204301075,
+        "absolute_error": 2.7755575615628914e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:rate_treatment",
+        "expected": 0.20481927710843373,
+        "actual": 0.204819277108434,
+        "absolute_error": 2.7755575615628914e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:intercept",
+        "expected": 0.026881720430107527,
+        "actual": 0.0268817204301077,
+        "absolute_error": 1.734723475976807e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:effect",
+        "expected": 0.1779375566783263,
+        "actual": 0.177937556678325,
+        "absolute_error": 1.304512053934559e-15,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:hc1_se",
+        "expected": 0.03358846547977356,
+        "actual": 0.0335884654797735,
+        "absolute_error": 6.245004513516506e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:residual_df",
+        "expected": 350.0,
+        "actual": 350.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:ci95_lower",
+        "expected": 0.11187693827281438,
+        "actual": 0.111876938272813,
+        "absolute_error": 1.3739009929736312e-15,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:ci95_upper",
+        "expected": 0.24399817508383825,
+        "actual": 0.243998175083838,
+        "absolute_error": 2.498001805406602e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,20.0:p_value",
+        "expected": 2.0796259113953938e-07,
+        "actual": 2.0796259113956e-07,
+        "absolute_error": 2.0619958309721874e-20,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:grade_cutoff",
+        "expected": 5.5,
+        "actual": 5.5,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:time_cutoff",
+        "expected": 25.0,
+        "actual": 25.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:n",
+        "expected": 352.0,
+        "actual": 352.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:n_control",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:n_treatment",
+        "expected": 166.0,
+        "actual": 166.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:successes_control",
+        "expected": 12.0,
+        "actual": 12.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:successes_treatment",
+        "expected": 38.0,
+        "actual": 38.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:rate_control",
+        "expected": 0.06451612903225806,
+        "actual": 0.0645161290322581,
+        "absolute_error": 4.163336342344337e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:rate_treatment",
+        "expected": 0.2289156626506024,
+        "actual": 0.228915662650602,
+        "absolute_error": 3.885780586188048e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:intercept",
+        "expected": 0.06451612903225806,
+        "actual": 0.0645161290322577,
+        "absolute_error": 3.608224830031759e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:effect",
+        "expected": 0.1643995336183446,
+        "actual": 0.164399533618344,
+        "absolute_error": 6.106226635438361e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:hc1_se",
+        "expected": 0.037359686642774746,
+        "actual": 0.0373596866427747,
+        "absolute_error": 4.85722573273506e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:residual_df",
+        "expected": 350.0,
+        "actual": 350.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:ci95_lower",
+        "expected": 0.09092180941138325,
+        "actual": 0.0909218094113824,
+        "absolute_error": 8.465450562766819e-16,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:ci95_upper",
+        "expected": 0.23787725782530597,
+        "actual": 0.237877257825306,
+        "absolute_error": 2.7755575615628914e-17,
+        "passed": true
+      },
+      {
+        "check": "Sensitivity 5.5,25.0:p_value",
+        "expected": 1.4361452837551154e-05,
+        "actual": 1.43614528375513e-05,
+        "absolute_error": 1.4568966692773966e-19,
+        "passed": true
+      },
+      {
+        "check": "Group 0:treatment",
+        "expected": 0.0,
+        "actual": 0.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 0:assigned_n",
+        "expected": 187.0,
+        "actual": 187.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 0:time_observed_n",
+        "expected": 187.0,
+        "actual": 187.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 0:grade_observed_n",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 0:complete_n",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 0:missing_either_n",
+        "expected": 1.0,
+        "actual": 1.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 0:quality_success_n",
+        "expected": 41.0,
+        "actual": 41.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 0:time_success_n",
+        "expected": 61.0,
+        "actual": 61.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 0:joint_success_n",
+        "expected": 13.0,
+        "actual": 13.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 0:quality_only_n",
+        "expected": 28.0,
+        "actual": 28.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 0:time_only_n",
+        "expected": 48.0,
+        "actual": 48.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 0:neither_n",
+        "expected": 97.0,
+        "actual": 97.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 0:quality_rate",
+        "expected": 0.22043010752688172,
+        "actual": 0.220430107526882,
+        "absolute_error": 2.7755575615628914e-16,
+        "passed": true
+      },
+      {
+        "check": "Group 0:time_rate",
+        "expected": 0.3279569892473118,
+        "actual": 0.327956989247312,
+        "absolute_error": 1.6653345369377348e-16,
+        "passed": true
+      },
+      {
+        "check": "Group 0:joint_rate",
+        "expected": 0.06989247311827956,
+        "actual": 0.0698924731182796,
+        "absolute_error": 4.163336342344337e-17,
+        "passed": true
+      },
+      {
+        "check": "Group 1:treatment",
+        "expected": 1.0,
+        "actual": 1.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 1:assigned_n",
+        "expected": 172.0,
+        "actual": 172.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 1:time_observed_n",
+        "expected": 169.0,
+        "actual": 169.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 1:grade_observed_n",
+        "expected": 167.0,
+        "actual": 167.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 1:complete_n",
+        "expected": 166.0,
+        "actual": 166.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 1:missing_either_n",
+        "expected": 6.0,
+        "actual": 6.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 1:quality_success_n",
+        "expected": 82.0,
+        "actual": 82.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 1:time_success_n",
+        "expected": 118.0,
+        "actual": 118.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 1:joint_success_n",
+        "expected": 67.0,
+        "actual": 67.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 1:quality_only_n",
+        "expected": 15.0,
+        "actual": 15.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 1:time_only_n",
+        "expected": 51.0,
+        "actual": 51.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 1:neither_n",
+        "expected": 33.0,
+        "actual": 33.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Group 1:quality_rate",
+        "expected": 0.4939759036144578,
+        "actual": 0.493975903614458,
+        "absolute_error": 1.6653345369377348e-16,
+        "passed": true
+      },
+      {
+        "check": "Group 1:time_rate",
+        "expected": 0.7108433734939759,
+        "actual": 0.710843373493976,
+        "absolute_error": 1.1102230246251565e-16,
+        "passed": true
+      },
+      {
+        "check": "Group 1:joint_rate",
+        "expected": 0.4036144578313253,
+        "actual": 0.403614457831325,
+        "absolute_error": 3.3306690738754696e-16,
+        "passed": true
+      },
+      {
+        "check": "All incomplete outcomes unrestricted:n",
+        "expected": 359.0,
+        "actual": 359.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "All incomplete outcomes unrestricted:n_control",
+        "expected": 187.0,
+        "actual": 187.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "All incomplete outcomes unrestricted:n_treatment",
+        "expected": 172.0,
+        "actual": 172.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "All incomplete outcomes unrestricted:missing_control",
+        "expected": 1.0,
+        "actual": 1.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "All incomplete outcomes unrestricted:missing_treatment",
+        "expected": 6.0,
+        "actual": 6.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "All incomplete outcomes unrestricted:lower_difference",
+        "expected": 0.3146685735605025,
+        "actual": 0.314668573560502,
+        "absolute_error": 4.996003610813204e-16,
+        "passed": true
+      },
+      {
+        "check": "All incomplete outcomes unrestricted:upper_difference",
+        "expected": 0.35489988807362266,
+        "actual": 0.354899888073623,
+        "absolute_error": 3.3306690738754696e-16,
+        "passed": true
+      },
+      {
+        "check": "Use observed failing components:n",
+        "expected": 359.0,
+        "actual": 359.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Use observed failing components:n_control",
+        "expected": 187.0,
+        "actual": 187.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Use observed failing components:n_treatment",
+        "expected": 172.0,
+        "actual": 172.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Use observed failing components:missing_control",
+        "expected": 1.0,
+        "actual": 1.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Use observed failing components:missing_treatment",
+        "expected": 5.0,
+        "actual": 5.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "Use observed failing components:lower_difference",
+        "expected": 0.3146685735605025,
+        "actual": 0.314668573560502,
+        "absolute_error": 4.996003610813204e-16,
+        "passed": true
+      },
+      {
+        "check": "Use observed failing components:upper_difference",
+        "expected": 0.3490859345852506,
+        "actual": 0.349085934585251,
+        "absolute_error": 3.885780586188048e-16,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:FullN",
+        "expected": 453.0,
+        "actual": 453.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:MainN",
+        "expected": 359.0,
+        "actual": 359.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:CompleteN",
+        "expected": 352.0,
+        "actual": 352.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:ControlN",
+        "expected": 186.0,
+        "actual": 186.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:TreatmentN",
+        "expected": 166.0,
+        "actual": 166.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:ControlAssignedN",
+        "expected": 187.0,
+        "actual": 187.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:TreatmentAssignedN",
+        "expected": 172.0,
+        "actual": 172.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:ControlSuccessN",
+        "expected": 13.0,
+        "actual": 13.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:TreatmentSuccessN",
+        "expected": 67.0,
+        "actual": 67.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:MissingN",
+        "expected": 7.0,
+        "actual": 7.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:MissingControlN",
+        "expected": 1.0,
+        "actual": 1.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:MissingTreatmentN",
+        "expected": 6.0,
+        "actual": 6.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:ZeroExcludedN",
+        "expected": 351.0,
+        "actual": 351.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:ControlRate",
+        "expected": 7.0,
+        "actual": 7.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:TreatmentRate",
+        "expected": 40.4,
+        "actual": 40.4,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:EffectPP",
+        "expected": 33.4,
+        "actual": 33.4,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:SEPP",
+        "expected": 4.3,
+        "actual": 4.3,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:CILowerPP",
+        "expected": 25.0,
+        "actual": 25.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:CIUpperPP",
+        "expected": 41.7,
+        "actual": 41.7,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:MissingControlPct",
+        "expected": 0.5,
+        "actual": 0.5,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:MissingTreatmentPct",
+        "expected": 3.5,
+        "actual": 3.5,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:BoundsLowerPP",
+        "expected": 31.5,
+        "actual": 31.5,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:BoundsUpperPP",
+        "expected": 35.5,
+        "actual": 35.5,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:ZeroEffectPP",
+        "expected": 33.6,
+        "actual": 33.6,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:ZeroLowerPP",
+        "expected": 25.2,
+        "actual": 25.2,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:ZeroUpperPP",
+        "expected": 42.0,
+        "actual": 42.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:GridMinPP",
+        "expected": 14.0,
+        "actual": 14.0,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:GridMaxPP",
+        "expected": 39.7,
+        "actual": 39.7,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:GridMinCIPP",
+        "expected": 8.3,
+        "actual": 8.3,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:EffectDecimal",
+        "expected": 0.3337,
+        "actual": 0.3337,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:InterceptDecimal",
+        "expected": 0.0699,
+        "actual": 0.0699,
+        "absolute_error": 0.0,
+        "passed": true
+      },
+      {
+        "check": "TeX macro:EffectRatio",
+        "expected": 5.77,
+        "actual": 5.77,
+        "absolute_error": 0.0,
+        "passed": true
+      }
+    ],
+    "maximum_absolute_error": 3.219646771412954e-15,
+    "compared_file_sha256": {
+      "results\\tables\\final_models.csv": "048bc11b62f4b85bcd66e1bfabf6e62de9d0b4f47d0b50e1c78924b1d1221014",
+      "results\\tables\\final_threshold_sensitivity.csv": "6bf3a59a469278dd223184b7d2c871b850c2a956ec67445d6cc92a5f38efa83b",
+      "results\\tables\\final_group_summary.csv": "2d15e22ebdc93c02b4dc55ac6504c0b351784b87dab123d683ac8947f8711413",
+      "results\\tables\\final_missingness_bounds.csv": "dec338d9bed546644dc57255d449487be77eba0dd73ef3769f7843ff45752fd3",
+      "final_report\\results.tex": "82f31fa942ffb0abaa84f3913a55cfa178268acee8456ef720699e768e79983b"
+    }
+  }
+}

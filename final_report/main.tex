@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.15}
+\input{results.tex}
+\title{STAT 5200: Final Project\\[0.4em]
+\large Can AI Help Professionals Meet Quality and Time Targets?}
+\author{Anish Ganesh}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+My work on AI assistants led me to a practical question: does access to generative
+AI help people produce work that meets a quality target and a deadline? For an AI
+assistant to be useful in a workflow, the work needs to be good enough and finished
+on time. Improvements in average quality and average speed do not tell us how often
+the same task meets both targets. That is the question I study here.
+
+Noy and Zhang (2023) study a randomized experiment involving 453 college-educated
+professionals completing writing tasks. They report a 40\% reduction in average
+completion time and an 18\% increase in quality. In a different setting,
+Brynjolfsson, Li, and Raymond (2025) study the staggered introduction of an AI
+assistant among 5,172 customer-support agents and report a 15\% increase in issues
+resolved per hour. These studies examine different tasks and productivity measures,
+so their percentage estimates are not directly comparable. Both motivate evaluating
+AI using measures of useful output as well as speed.
+
+I use Noy and Zhang's public data to study a joint outcome: an average evaluator
+rating of at least 5 out of 7, achieved in 20 minutes or less. These benchmarks were
+specified in my October 29 course proposal, before estimating this joint outcome.
+They are benchmarks I chose for this project; they were not established as
+workplace standards or preregistered for the original experiment. My earlier
+replication focused on completion time. This project extends that work by asking
+how often people meet both targets, then checking whether the answer changes with
+different targets or different ways of handling missing outcomes.
+
+\section{Data}
+
+The source is the public replication package for Noy and Zhang (2023), available
+at \href{https://osf.io/xd7qw/}{osf.io/xd7qw}. Participants completed two
+occupation-specific writing tasks and were randomly assigned to treatment or
+control. Between the tasks, the treatment group was asked to register for ChatGPT
+and the control group for Overleaf. Assignment encouraged access to ChatGPT; it did
+not guarantee actual use.
+The six occupational task categories are management, grant writing, consulting,
+data analysis, marketing, and human resources.
+
+I follow the authors' participant exclusions and July 21, 2023 grading-code
+revision. The preparation removes unfinished or nonconsenting responses,
+duplicate responses, the authors' flagged submissions, failed submission-quality
+checks, and participants who graded before doing the writing task. The retained
+dataset contains \FullN{} participants. As proposed, I use the \MainN{}
+participants in the linear and convex incentive arms;
+the exact-time arm is excluded because it imposes a fixed time requirement.
+
+Each row represents one participant. Second-task time is the self-reported sum of
+brainstorming, drafting, editing, and other time, measured in minutes. If a component
+is missing, the total is missing. Quality is the mean overall score from the
+retained evaluators on the 1--7 scale. The data dictionary documents the authors'
+evaluator exclusions and aggregation. I retain the reported zero-minute time in
+the primary analysis and examine its exclusion separately.
+
+Both second-task outcomes are observed for \CompleteN{} participants:
+\ControlN{} control and \TreatmentN{} assigned to ChatGPT. Of the retained main
+sample, \MissingControlN{} control participant and \MissingTreatmentN{} treatment
+participants lack at least one required outcome. These are missing-outcome counts
+within the retained sample, not the original experiment's total attrition.
+
+\begin{table}[H]
+\centering
+\caption{Sample and second-task target attainment}
+\label{tab:groups}
+\small\GroupTable
+\par\smallskip
+\begin{minipage}{0.96\textwidth}\footnotesize
+Notes: Quality target: mean rating $\geq 5$. Time target: time $\leq 20$ minutes.
+All target percentages use participants with both outcomes observed as the
+denominator. The quality and time rows overlap; the final row counts their
+intersection. Source: author's calculations from Noy and Zhang (2023).
+\end{minipage}
+\end{table}
+
+\section{Model and identification}
+
+Let $Q_i$ be participant $i$'s second-task mean grade and $T_i$ be the completion
+time. Define success by
+\[
+Y_i=\mathbf{1}\{Q_i\geq 5\ \text{and}\ T_i\leq 20\}.
+\]
+The indicator $Y_i$ equals one when both targets are met and zero otherwise.
+For participants with both outcomes observed, I estimate the linear probability
+model
+\[
+Y_i=\alpha+\tau D_i+u_i,
+\]
+where $D_i=1$ denotes assignment to the ChatGPT treatment and $D_i=0$ denotes
+control. The intercept $\alpha$ is the control group's success rate. The coefficient
+$\tau$ is the treatment-minus-control difference in success rates; multiplying
+it by 100 expresses the difference in percentage points. This unadjusted model
+matches the comparison specified in my proposal. It does not condition on actual
+ChatGPT use or on a post-treatment measure. The error term $u_i$ captures the
+part of an individual's outcome that is not explained by group assignment.
+
+I estimate the model using ordinary least squares. HC1 robust standard errors
+allow the outcome's variation to differ between groups, which is appropriate for
+a binary outcome. The 95\%
+intervals use a Student $t$ reference with $n-2$ degrees of freedom, where $n$ is
+the estimation-sample size. This is conventional approximate inference, not an
+exact randomization test.
+
+Random assignment helps separate the effect of assigned access from differences
+between people who choose to use AI and those who do not. For a causal
+interpretation, the retained participants with observed outcomes must still
+provide a fair comparison of the randomized groups. Missing outcomes and earlier
+exclusions could affect that comparison. I therefore check how much the missing
+outcomes could change the result within the retained main sample. This check does
+not recover participants excluded earlier in the original study.
+
+\section{Results and interpretation}
+
+\subsection*{Primary result}
+
+Among participants with both outcomes observed, \TreatmentSuccessN{} of
+\TreatmentN{} assigned to ChatGPT met both targets, compared with
+\ControlSuccessN{} of \ControlN{} controls. The success rates are
+\TreatmentRate\% and \ControlRate\%, respectively. The fitted model is
+\[
+\widehat{Y}_i=\InterceptDecimal+\EffectDecimal D_i.
+\]
+The estimated difference is \EffectPP{} percentage points, with a robust
+standard error of \SEPP{} points and a 95\% interval of
+[\CILowerPP, \CIUpperPP] points. In this observed sample, assignment to ChatGPT
+is associated with about \EffectPP{} additional participants meeting both targets
+per 100 participants. This is a difference in the chance of joint success; it does not
+show that every participant became faster and produced better work.
+
+\begin{table}[H]
+\centering
+\caption{Difference in the probability of meeting both targets}
+\label{tab:models}
+\small\ModelTable
+\par\smallskip
+\begin{minipage}{0.96\textwidth}\footnotesize
+Notes: Both models use grade $\geq 5$ and time $\leq 20$ minutes. Differences,
+standard errors, and confidence limits are in percentage points (pp).
+Standard errors are HC1; intervals use $t_{n-2}$. Source: author's calculations.
+\end{minipage}
+\end{table}
+
+\subsection*{Alternative targets and the zero-minute observation}
+
+I vary the grade target across 4.5, 5, and 5.5, and the time limit across 15, 20,
+and 25 minutes. The entire nine-combination grid uses the same \CompleteN{}
+participants. The estimates range from \GridMinPP{} to \GridMaxPP{} percentage
+points and remain positive throughout. Stricter quality targets reduce the
+absolute difference, showing that the size of the estimated benefit depends on
+what counts as acceptable output. I report every combination in the grid. These
+are exploratory checks of how the result changes with the targets, not separate
+confirmatory tests.
+
+\begin{table}[H]
+\centering
+\caption{Sensitivity to the quality target and time limit}
+\label{tab:sensitivity}
+\small\SensitivityTable
+\par\smallskip
+\begin{minipage}{0.96\textwidth}\footnotesize
+Notes: Each cell reports the treatment-minus-control difference in joint success
+(percentage points), followed by its pointwise 95\% HC1 $t$ interval.
+All cells use $n=\CompleteN$. The primary specification is grade 5 and 20 minutes.
+Intervals are not adjusted for multiple comparisons. Source: author's calculations.
+\end{minipage}
+\end{table}
+
+The participant reporting zero minutes is in the treatment group and has a mean
+grade of 4, so this observation is a failure under the primary joint target.
+Excluding it leaves \ZeroExcludedN{} observations and changes the estimated
+difference to \ZeroEffectPP{} points, with a 95\% interval of
+[\ZeroLowerPP, \ZeroUpperPP]. The main conclusion is unchanged.
+
+\subsection*{Missing outcomes}
+
+The missing-outcome rates are \MissingControlPct\% in control and
+\MissingTreatmentPct\% in treatment. I allow each of the \MissingN{} incomplete
+cases to be either a success or a failure. The scenario least favorable to the
+treatment group makes its \MissingTreatmentN{} incomplete cases failures and the
+\MissingControlN{} incomplete control case a success. The opposite scenario
+reverses these choices.
+Using all \ControlAssignedN{} retained controls and \TreatmentAssignedN{} retained
+treatment participants in their respective group denominators gives possible
+success-rate differences from \BoundsLowerPP{} to \BoundsUpperPP{} percentage
+points. This deliberately conservative range treats every incomplete case as
+unknown, even if its observed component already rules out success.
+
+This range shows how much the retained-sample difference could change when the
+missing outcomes are filled in. It is not a 95\% confidence interval. These seven
+incomplete cases alone cannot reverse the positive observed difference. The range
+does not account for sampling uncertainty, earlier attrition, or selection from
+the original cleaning rules.
+
+\subsection*{Reproducibility}
+
+Code, the prepared participant data, generated results, and reproduction
+instructions are available at
+\href{https://github.com/anishkganesh/stat5200-ai-quality-speed}{github.com/anishkganesh/stat5200-ai-quality-speed}.
+R generates the model estimates, sensitivity tables, and numerical values used in
+this report. A separate Python calculation reconstructs the participant data from
+the original inputs and checks the R results. The repository also retains the
+earlier completion-time replication; that analysis and this original joint-outcome
+analysis have different outcomes and estimation samples.
+
+\clearpage
+\section{Conclusions and limitations}
+
+For the quality and time targets I chose, participants assigned to ChatGPT were
+substantially more likely to meet both targets in the observed sample. The main
+difference is \EffectPP{} percentage points. It stays positive when I change the
+targets, exclude the zero-minute report, or consider the least favorable values
+for the seven incomplete outcomes. For someone evaluating an AI assistant, this
+measure answers a practical question: how much more often does the work reach an
+acceptable standard on time?
+
+There are clear limits to this result. First, a score of 5 and a 20-minute deadline
+are illustrative choices. The success measure does not distinguish work that
+barely meets a target from work that exceeds it by a wide margin. Different
+targets also produce different-sized estimates. Second, times are self-reported
+and grades reflect evaluator judgments. Errors near a cutoff can change whether
+a task counts as a success. Third, random assignment does not resolve concerns
+about people dropping out, earlier cleaning exclusions, or incomplete outcomes.
+My missing-outcome check addresses only the remaining seven incomplete cases in
+the retained main sample.
+
+Finally, the experiment concerns short professional writing tasks and the AI tool
+available in 2023. It does not establish effects on long-term productivity,
+employment, profits, or tasks requiring extensive factual verification. A useful
+next step would be to agree on quality and time standards with people using a
+specific workflow, then collect data and test joint success in that setting.
+For this experiment and these targets, the results support evaluating quality
+and speed together.
+
+\begin{thebibliography}{9}
+\bibitem{blr}
+Brynjolfsson, E., Li, D., and Raymond, L. (2025).
+Generative AI at Work. \emph{The Quarterly Journal of Economics}, 140(2), 889--942.
+\href{https://doi.org/10.1093/qje/qjae044}{doi:10.1093/qje/qjae044}.
+
+\bibitem{nz}
+Noy, S., and Zhang, W. (2023).
+Experimental evidence on the productivity effects of generative artificial
+intelligence. \emph{Science}, 381(6654), 187--192.
+\href{https://doi.org/10.1126/science.adh2586}{doi:10.1126/science.adh2586}.
+Public data and code: \url{https://osf.io/xd7qw/}.
+\end{thebibliography}
+\end{document}

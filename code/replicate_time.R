@@ -191,7 +191,7 @@ summary_lines <- c(
   '',
   '## Scope',
   '',
-  'This is the effect of randomized access/instructions on self-reported time in this professional-writing experiment. It is not the effect of actual use for every participant. The quality regression and the proposed joint quality-and-speed outcome have not been replicated or estimated here. The paper\'s broader quality findings should be identified as the authors\' findings when discussed.',
+  'This script estimates the effect of randomized access/instructions on self-reported time in this professional-writing experiment. It does not estimate the effect of actual use or replicate the paper\'s evaluator-level quality regression. The separate original joint quality-and-speed analysis is in code/analyze_quality_speed.R and final_report/main.pdf. The paper\'s broader quality findings should be identified as the authors\' findings when discussed.',
   '',
   '## Sources and outputs',
   '',
