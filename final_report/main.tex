@@ -1,20 +1,36 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{tgtermes}
 \usepackage{amsmath,amssymb,booktabs}
-\usepackage{float}
+\usepackage{balance}
 \usepackage[hidelinks]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.5em}
-\setlength{\emergencystretch}{1.5em}
-\renewcommand{\arraystretch}{1.15}
+\hypersetup{pdftitle={Can AI Help Professionals Meet Quality and Time Targets?},
+  pdfauthor={Anish Ganesh},pdfsubject={STAT 5200 final project}}
+\setlength{\emergencystretch}{1em}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\tablenote}[1]{\par\smallskip
+  \begin{minipage}{\columnwidth}\footnotesize\raggedright #1\end{minipage}}
 \input{results.tex}
-\title{STAT 5200: Final Project\\[0.4em]
-\large Can AI Help Professionals Meet Quality and Time Targets?}
-\author{Anish Ganesh}
-\date{December 10, 2026}
+\title{Can AI Help Professionals Meet\\Quality and Time Targets?}
+\author{\IEEEauthorblockN{Anish Ganesh}
+  \IEEEauthorblockA{STAT 5200, Applied Econometrics I\\December 10, 2026}}
 
 \begin{document}
 \maketitle
+\pagestyle{plain}\thispagestyle{plain}
+\raggedbottom
+\begin{abstract}
+Does access to ChatGPT help professionals finish a writing task on time and earn a
+good rating? Using data from Noy and Zhang's randomized experiment, I count a
+task as a success when it earned an average rating of at least 5 out of 7 and
+took 20 minutes or less. Among the
+\CompleteN{} participants with both measures, \TreatmentRate\% of those assigned
+to ChatGPT met both targets, compared with \ControlRate\% of controls. The
+difference was \EffectPP{} percentage points (95\% confidence interval,
+\CILowerPP{} to \CIUpperPP{}). The gap was positive under all nine combinations
+of quality and time targets I examined.
+\end{abstract}
 
 \section{Introduction}
 
@@ -24,10 +40,10 @@ assistant to be useful in a workflow, the work needs to be good enough and finis
 on time. Improvements in average quality and average speed do not tell us how often
 the same task meets both targets. That is the question I study here.
 
-Noy and Zhang (2023) study a randomized experiment involving 453 college-educated
+Noy and Zhang~\cite{nz} study a randomized experiment involving 453 college-educated
 professionals completing writing tasks. They report a 40\% reduction in average
 completion time and an 18\% increase in quality. In a different setting,
-Brynjolfsson, Li, and Raymond (2025) study the staggered introduction of an AI
+Brynjolfsson, Li, and Raymond~\cite{blr} study the staggered introduction of an AI
 assistant among 5,172 customer-support agents and report a 15\% increase in issues
 resolved per hour. These studies examine different tasks and productivity measures,
 so their percentage estimates are not directly comparable. Both motivate evaluating
@@ -68,24 +84,21 @@ retained evaluators on the 1--7 scale. The data dictionary documents the authors
 evaluator exclusions and aggregation. I retain the reported zero-minute time in
 the primary analysis and examine its exclusion separately.
 
-Both second-task outcomes are observed for \CompleteN{} participants:
+Table~\ref{tab:groups} shows that both second-task outcomes are observed for \CompleteN{} participants:
 \ControlN{} control and \TreatmentN{} assigned to ChatGPT. Of the retained main
 sample, \MissingControlN{} control participant and \MissingTreatmentN{} treatment
 participants lack at least one required outcome. These are missing-outcome counts
 within the retained sample, not the original experiment's total attrition.
 
-\begin{table}[H]
+\begin{table}[!t]
 \centering
 \caption{Sample and second-task target attainment}
 \label{tab:groups}
 \small\GroupTable
-\par\smallskip
-\begin{minipage}{0.96\textwidth}\footnotesize
-Notes: Quality target: mean rating $\geq 5$. Time target: time $\leq 20$ minutes.
+\tablenote{The quality target is a mean rating of at least 5. The time limit is 20 minutes.
 All target percentages use participants with both outcomes observed as the
 denominator. The quality and time rows overlap; the final row counts their
-intersection. Source: author's calculations from Noy and Zhang (2023).
-\end{minipage}
+intersection. Source: author's calculations from Noy and Zhang (2023).}
 \end{table}
 
 \section{Model and identification}
@@ -135,24 +148,21 @@ Among participants with both outcomes observed, \TreatmentSuccessN{} of
 \[
 \widehat{Y}_i=\InterceptDecimal+\EffectDecimal D_i.
 \]
-The estimated difference is \EffectPP{} percentage points, with a robust
+Table~\ref{tab:models} gives the estimated difference of \EffectPP{} percentage points, with a robust
 standard error of \SEPP{} points and a 95\% interval of
 [\CILowerPP, \CIUpperPP] points. In this observed sample, assignment to ChatGPT
 is associated with about \EffectPP{} additional participants meeting both targets
 per 100 participants. This is a difference in the chance of joint success; it does not
 show that every participant became faster and produced better work.
 
-\begin{table}[H]
+\begin{table}[!t]
 \centering
 \caption{Difference in the probability of meeting both targets}
 \label{tab:models}
-\small\ModelTable
-\par\smallskip
-\begin{minipage}{0.96\textwidth}\footnotesize
-Notes: Both models use grade $\geq 5$ and time $\leq 20$ minutes. Differences,
+\small\setlength{\tabcolsep}{1.8pt}\ModelTable
+\tablenote{Both models use grade $\geq 5$ and time $\leq 20$ minutes. Differences,
 standard errors, and confidence limits are in percentage points (pp).
-Standard errors are HC1; intervals use $t_{n-2}$. Source: author's calculations.
-\end{minipage}
+Standard errors are HC1. Intervals use $t_{n-2}$. Source: author's calculations.}
 \end{table}
 
 \subsection*{Alternative targets and the zero-minute observation}
@@ -162,22 +172,19 @@ and 25 minutes. The entire nine-combination grid uses the same \CompleteN{}
 participants. The estimates range from \GridMinPP{} to \GridMaxPP{} percentage
 points and remain positive throughout. Stricter quality targets reduce the
 absolute difference, showing that the size of the estimated benefit depends on
-what counts as acceptable output. I report every combination in the grid. These
+what counts as acceptable output. Table~\ref{tab:sensitivity} reports every combination. These
 are exploratory checks of how the result changes with the targets, not separate
 confirmatory tests.
 
-\begin{table}[H]
+\begin{table}[!t]
 \centering
 \caption{Sensitivity to the quality target and time limit}
 \label{tab:sensitivity}
 \small\SensitivityTable
-\par\smallskip
-\begin{minipage}{0.96\textwidth}\footnotesize
-Notes: Each cell reports the treatment-minus-control difference in joint success
+\tablenote{Each cell reports the treatment-minus-control difference in joint success
 (percentage points), followed by its pointwise 95\% HC1 $t$ interval.
 All cells use $n=\CompleteN$. The primary specification is grade 5 and 20 minutes.
-Intervals are not adjusted for multiple comparisons. Source: author's calculations.
-\end{minipage}
+Intervals are not adjusted for multiple comparisons. Source: author's calculations.}
 \end{table}
 
 The participant reporting zero minutes is in the treatment group and has a mean
@@ -206,18 +213,19 @@ incomplete cases alone cannot reverse the positive observed difference. The rang
 does not account for sampling uncertainty, earlier attrition, or selection from
 the original cleaning rules.
 
+\balance
 \subsection*{Reproducibility}
 
-Code, the prepared participant data, generated results, and reproduction
-instructions are available at
-\href{https://github.com/anishkganesh/stat5200-ai-quality-speed}{github.com/anishkganesh/stat5200-ai-quality-speed}.
+The public GitHub repository contains the code, prepared participant data,
+results, and instructions for reproducing the analysis.\par
+{\small\raggedright\noindent
+\href{https://github.com/anishkganesh/stat5200-ai-quality-speed}{\nolinkurl{github.com/anishkganesh/stat5200-ai-quality-speed}}\par}
 R generates the model estimates, sensitivity tables, and numerical values used in
 this report. A separate Python calculation reconstructs the participant data from
 the original inputs and checks the R results. The repository also retains the
 earlier completion-time replication; that analysis and this original joint-outcome
 analysis have different outcomes and estimation samples.
 
-\clearpage
 \section{Conclusions and limitations}
 
 For the quality and time targets I chose, participants assigned to ChatGPT were
@@ -247,16 +255,15 @@ For this experiment and these targets, the results support evaluating quality
 and speed together.
 
 \begin{thebibliography}{9}
-\bibitem{blr}
-Brynjolfsson, E., Li, D., and Raymond, L. (2025).
-Generative AI at Work. \emph{The Quarterly Journal of Economics}, 140(2), 889--942.
-\href{https://doi.org/10.1093/qje/qjae044}{doi:10.1093/qje/qjae044}.
-
 \bibitem{nz}
 Noy, S., and Zhang, W. (2023).
 Experimental evidence on the productivity effects of generative artificial
 intelligence. \emph{Science}, 381(6654), 187--192.
 \href{https://doi.org/10.1126/science.adh2586}{doi:10.1126/science.adh2586}.
 Public data and code: \url{https://osf.io/xd7qw/}.
+\bibitem{blr}
+Brynjolfsson, E., Li, D., and Raymond, L. (2025).
+Generative AI at Work. \emph{The Quarterly Journal of Economics}, 140(2), 889--942.
+\href{https://doi.org/10.1093/qje/qjae044}{doi:10.1093/qje/qjae044}.
 \end{thebibliography}
 \end{document}
