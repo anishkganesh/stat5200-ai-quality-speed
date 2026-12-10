@@ -3,6 +3,8 @@
 \usepackage{tgtermes}
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage{balance}
+\usepackage{xcolor}
+\definecolor{repositoryblue}{HTML}{174E78}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Can AI Help Professionals Meet Quality and Time Targets?},
   pdfauthor={Anish Ganesh},pdfsubject={STAT 5200 final project}}
@@ -141,6 +143,9 @@ not recover participants excluded earlier in the original study.
 
 \section{Results and interpretation}
 
+{\raggedright\noindent\textbf{GitHub repository}\par\nobreak
+\noindent\href{https://github.com/anishkganesh/stat5200-ai-quality-speed}{\textcolor{repositoryblue}{\nolinkurl{github.com/anishkganesh/stat5200-ai-quality-speed}}}\par}
+
 \subsection*{Primary result}
 
 Among participants with both outcomes observed, \TreatmentSuccessN{} of
@@ -218,10 +223,8 @@ the original cleaning rules.
 \balance
 \subsection*{Reproducibility}
 
-The public GitHub repository contains the code, prepared participant data,
-results, and instructions for reproducing the analysis.\par
-{\small\raggedright\noindent
-\href{https://github.com/anishkganesh/stat5200-ai-quality-speed}{\nolinkurl{github.com/anishkganesh/stat5200-ai-quality-speed}}\par}
+The repository contains the code, prepared participant data,
+results, and instructions for reproducing the analysis.
 R generates the model estimates, sensitivity tables, and numerical values used in
 this report. A separate Python calculation reconstructs the participant data from
 the original inputs and checks the R results. The repository also retains the
