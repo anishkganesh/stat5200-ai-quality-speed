@@ -20,7 +20,9 @@
 \maketitle
 \pagestyle{plain}\thispagestyle{plain}
 \raggedbottom
-\begin{abstract}
+{\small
+\noindent\textbf{Abstract}\par\nobreak\smallskip
+\noindent
 Does access to ChatGPT help professionals finish a writing task on time and earn a
 good rating? Using data from Noy and Zhang's randomized experiment, I count a
 task as a success when it earned an average rating of at least 5 out of 7 and
@@ -30,12 +32,12 @@ to ChatGPT met both targets, compared with \ControlRate\% of controls. The
 difference was \EffectPP{} percentage points (95\% confidence interval,
 \CILowerPP{} to \CIUpperPP{}). The gap was positive under all nine combinations
 of quality and time targets I examined.
-\end{abstract}
+\par}
 
 \section{Introduction}
 
-My work on AI assistants led me to a practical question: does access to generative
-AI help people produce work that meets a quality target and a deadline? For an AI
+My work on AI assistants led me to ask whether access to generative AI helps
+people meet a quality target and a deadline on the same task. For an AI
 assistant to be useful in a workflow, the work needs to be good enough and finished
 on time. Improvements in average quality and average speed do not tell us how often
 the same task meets both targets. That is the question I study here.
@@ -49,11 +51,11 @@ resolved per hour. These studies examine different tasks and productivity measur
 so their percentage estimates are not directly comparable. Both motivate evaluating
 AI using measures of useful output as well as speed.
 
-I use Noy and Zhang's public data to study a joint outcome: an average evaluator
-rating of at least 5 out of 7, achieved in 20 minutes or less. These benchmarks were
-specified in my October 29 course proposal, before estimating this joint outcome.
-They are benchmarks I chose for this project; they were not established as
-workplace standards or preregistered for the original experiment. My earlier
+I use Noy and Zhang's public data to count tasks that earned an average evaluator
+rating of at least 5 out of 7 and took 20 minutes or less. I chose these
+benchmarks in my October 29 course proposal, before estimating this outcome.
+Neither benchmark was an established workplace standard or a preregistered
+cutoff in the original experiment. My earlier
 replication focused on completion time. This project extends that work by asking
 how often people meet both targets, then checking whether the answer changes with
 different targets or different ways of handling missing outcomes.
@@ -64,8 +66,8 @@ The source is the public replication package for Noy and Zhang (2023), available
 at \href{https://osf.io/xd7qw/}{osf.io/xd7qw}. Participants completed two
 occupation-specific writing tasks and were randomly assigned to treatment or
 control. Between the tasks, the treatment group was asked to register for ChatGPT
-and the control group for Overleaf. Assignment encouraged access to ChatGPT; it did
-not guarantee actual use.
+and the control group for Overleaf. People assigned to ChatGPT could choose whether
+to use it.
 The six occupational task categories are management, grant writing, consulting,
 data analysis, marketing, and human resources.
 
@@ -74,18 +76,18 @@ revision. The preparation removes unfinished or nonconsenting responses,
 duplicate responses, the authors' flagged submissions, failed submission-quality
 checks, and participants who graded before doing the writing task. The retained
 dataset contains \FullN{} participants. As proposed, I use the \MainN{}
-participants in the linear and convex incentive arms;
-the exact-time arm is excluded because it imposes a fixed time requirement.
+participants in the linear and convex incentive arms. I exclude the exact-time
+arm because it imposes a fixed time requirement.
 
 Each row represents one participant. Second-task time is the self-reported sum of
 brainstorming, drafting, editing, and other time, measured in minutes. If a component
 is missing, the total is missing. Quality is the mean overall score from the
-retained evaluators on the 1--7 scale. The data dictionary documents the authors'
+retained evaluators on a scale from 1 to 7. The data dictionary documents the authors'
 evaluator exclusions and aggregation. I retain the reported zero-minute time in
 the primary analysis and examine its exclusion separately.
 
-Table~\ref{tab:groups} shows that both second-task outcomes are observed for \CompleteN{} participants:
-\ControlN{} control and \TreatmentN{} assigned to ChatGPT. Of the retained main
+Table~\ref{tab:groups} shows that \CompleteN{} participants had both measures for the
+second task, including \ControlN{} controls and \TreatmentN{} assigned to ChatGPT. Of the retained main
 sample, \MissingControlN{} control participant and \MissingTreatmentN{} treatment
 participants lack at least one required outcome. These are missing-outcome counts
 within the retained sample, not the original experiment's total attrition.
@@ -97,8 +99,8 @@ within the retained sample, not the original experiment's total attrition.
 \small\GroupTable
 \tablenote{The quality target is a mean rating of at least 5. The time limit is 20 minutes.
 All target percentages use participants with both outcomes observed as the
-denominator. The quality and time rows overlap; the final row counts their
-intersection. Source: author's calculations from Noy and Zhang (2023).}
+denominator. Participants can appear in both target rows. The final row counts
+those who met both targets. Source: author's calculations from Noy and Zhang (2023).}
 \end{table}
 
 \section{Model and identification}
@@ -116,8 +118,8 @@ Y_i=\alpha+\tau D_i+u_i,
 \]
 where $D_i=1$ denotes assignment to the ChatGPT treatment and $D_i=0$ denotes
 control. The intercept $\alpha$ is the control group's success rate. The coefficient
-$\tau$ is the treatment-minus-control difference in success rates; multiplying
-it by 100 expresses the difference in percentage points. This unadjusted model
+$\tau$ is the success rate in the treatment group minus the rate in the control
+group. Multiplying it by 100 gives the difference in percentage points. This unadjusted model
 matches the comparison specified in my proposal. It does not condition on actual
 ChatGPT use or on a post-treatment measure. The error term $u_i$ captures the
 part of an individual's outcome that is not explained by group assignment.
@@ -152,8 +154,8 @@ Table~\ref{tab:models} gives the estimated difference of \EffectPP{} percentage 
 standard error of \SEPP{} points and a 95\% interval of
 [\CILowerPP, \CIUpperPP] points. In this observed sample, assignment to ChatGPT
 is associated with about \EffectPP{} additional participants meeting both targets
-per 100 participants. This is a difference in the chance of joint success; it does not
-show that every participant became faster and produced better work.
+per 100 participants. The experiment measures a difference between groups. It
+cannot tell us whether any given participant became faster and produced better work.
 
 \begin{table}[!t]
 \centering
@@ -223,8 +225,8 @@ results, and instructions for reproducing the analysis.\par
 R generates the model estimates, sensitivity tables, and numerical values used in
 this report. A separate Python calculation reconstructs the participant data from
 the original inputs and checks the R results. The repository also retains the
-earlier completion-time replication; that analysis and this original joint-outcome
-analysis have different outcomes and estimation samples.
+earlier completion-time replication. That analysis used a different outcome and
+estimation sample.
 
 \section{Conclusions and limitations}
 
@@ -232,9 +234,8 @@ For the quality and time targets I chose, participants assigned to ChatGPT were
 substantially more likely to meet both targets in the observed sample. The main
 difference is \EffectPP{} percentage points. It stays positive when I change the
 targets, exclude the zero-minute report, or consider the least favorable values
-for the seven incomplete outcomes. For someone evaluating an AI assistant, this
-measure answers a practical question: how much more often does the work reach an
-acceptable standard on time?
+for the seven incomplete outcomes. For someone evaluating an AI assistant, the
+measure shows how often the work reaches an acceptable standard on time.
 
 There are clear limits to this result. First, a score of 5 and a 20-minute deadline
 are illustrative choices. The success measure does not distinguish work that
@@ -258,12 +259,12 @@ and speed together.
 \bibitem{nz}
 Noy, S., and Zhang, W. (2023).
 Experimental evidence on the productivity effects of generative artificial
-intelligence. \emph{Science}, 381(6654), 187--192.
+intelligence. \emph{Science}, 381(6654), 187-192.
 \href{https://doi.org/10.1126/science.adh2586}{doi:10.1126/science.adh2586}.
 Public data and code: \url{https://osf.io/xd7qw/}.
 \bibitem{blr}
 Brynjolfsson, E., Li, D., and Raymond, L. (2025).
-Generative AI at Work. \emph{The Quarterly Journal of Economics}, 140(2), 889--942.
+Generative AI at Work. \emph{The Quarterly Journal of Economics}, 140(2), 889-942.
 \href{https://doi.org/10.1093/qje/qjae044}{doi:10.1093/qje/qjae044}.
 \end{thebibliography}
 \end{document}
